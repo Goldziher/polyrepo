@@ -54,6 +54,7 @@ organization and its own polyrepo, [polylint/polyrepo](https://github.com/polyli
 | Repository | Description |
 |------------|-------------|
 | [starmetal](https://github.com/Goldziher/starmetal) | Self-hosted multi-language package registry and registry proxy |
+| [synaptic-lab](https://github.com/Goldziher/synaptic-lab) | Private: multi-crate Rust workspace |
 | [ocr-training](https://github.com/Goldziher/ocr-training) | Private: LSTM model training and optimization for Tesseract OCR |
 
 ### Distribution and profile

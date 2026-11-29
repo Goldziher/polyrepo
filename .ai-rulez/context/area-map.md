@@ -26,5 +26,5 @@ Repositories by area:
   `polylint` organization and its polyrepo at `../polylint`)
 - Agent tooling: `ai-rulez`, `basemind`, `prompt-template`
 - Libraries and frameworks: `spikard`, `wirx`, `interface-forge`, `fabricator`, `go-utils`, `monomyth`
-- Services, ML and private projects: `starmetal`, `ocr-training`
+- Services, ML and private projects: `starmetal`, `synaptic-lab`, `ocr-training`
 - Distribution and profile: `homebrew-tap`, `scoop-bucket`, `profile` (the `Goldziher/Goldziher` profile README)

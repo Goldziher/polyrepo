@@ -18,6 +18,7 @@ exclude = [
   "scythe/**",
   "spikard/**",
   "starmetal/**",
+  "synaptic-lab/**",
   "voom/**",
   "wirx/**",
   ".basemind/**",
