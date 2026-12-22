@@ -10,7 +10,7 @@ x-ai-rulez:
 
 # Area Map
 
-- `repos.txt` — the repos this workspace clones, one `<dir> <remote>` per line; all are under `github.com/Goldziher`
+- `repos.txt` — active, non-fork repositories under `github.com/Goldziher` other than this workspace, one `<dir> <remote>` per line
 - `mise.toml` — settings only, no `[tools]` (inherited by every subrepo); `mise-tasks/` — root-only tasks that pin their own tools: `setup:*`,
   `repos:*` (`status`, `pull`), `worktree:*`, `ai-rulez:*` (`check`, `update`), `governance:*`, `lint`/`format`; product
   development tasks live in each repository
@@ -20,7 +20,7 @@ x-ai-rulez:
 - `.github/workflows/` — CI for this repo's governance sources
 - `.worktrees/<repo>/<name>` — every git worktree (gitignored); layout and naming: the `polyrepo-structure` context
 
-Repositories by area:
+Selected repositories by area:
 
 - Lint, format and repo hygiene: `gitfluff`, `scythe`, `gh-actions-updater`, `voom` (polylint, skif, adrlint and uncomment live in the
   `polylint` organization and its polyrepo at `../polylint`)

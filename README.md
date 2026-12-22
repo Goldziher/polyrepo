@@ -14,9 +14,11 @@ Both stay in the xberg-io organization and are not cloned here.
 
 ## Repositories
 
-[`repos.txt`](repos.txt) is the source of truth: every non-archived code repository under `Goldziher` that is not a fork,
-except this one; private personal repositories (`taxes`, `apartment-search`, `devscout`) stay out. Each is cloned into a directory
-of the same name, except `Goldziher/Goldziher` (the profile README), cloned as `profile/`.
+[`repos.txt`](repos.txt) lists the active repositories owned by `Goldziher`, including private repositories.
+The workspace excludes forks, archived repositories, and this orchestration repository. `Goldziher/Goldziher`
+is checked out as `profile/`. The remaining repositories use their GitHub names as checkout directories.
+
+The sections below highlight selected projects.
 
 ### Lint, format and repository hygiene
 
@@ -66,7 +68,7 @@ organization and its own polyrepo, [polylint/polyrepo](https://github.com/polyli
 | [Goldziher](https://github.com/Goldziher/Goldziher) | GitHub profile README (`profile/`) |
 
 To add a repository, append `<dir> <remote>` to `repos.txt`, add `<dir>/**` to `[discovery] exclude` in
-`poly.toml`, list it above and in `.ai-rulez/context/area-map.md`, then run `mise run setup:clone`.
+`poly.toml`, then run `mise run setup:clone`.
 
 ## Setup
 
@@ -92,7 +94,7 @@ mise run setup
 inaccessible repository or broken subrepository setup never leaves the rest of the workspace unprovisioned. It exits
 non-zero and names the failed steps at the end; each step reports the repositories it failed in.
 
-1. `setup:clone` clones every repository in `repos.txt` that is not checked out yet.
+1. `setup:clone` clones missing subrepositories from `repos.txt`.
 2. `setup:hooks` installs Poly git hooks in the root and in every repository whose `poly.toml` declares `[hooks]`.
    Poly reads `[hook_preferences]` only from the repository it installs into, so for each repository with external
    hook sources the task records `channels = ["system"]` in that repository's gitignored `poly.local.toml` first. It
@@ -117,7 +119,7 @@ repository or below a nearer mise config: a subrepository defines its own `setup
 | Task | Does |
 |------|------|
 | `setup` | `setup:clone`, `setup:hooks`, `setup:subrepos`, `setup:ai-rulez`; reports every failed step |
-| `setup:clone` | Clone every registry repository that is not checked out yet; reports the ones that fail |
+| `setup:clone` | Clone missing subrepositories from the registry; report any failures |
 | `setup:hooks` | Provision hook preferences and install Poly hooks here and in every repository that declares hooks |
 | `setup:subrepos` | Run `mise run setup` in each repository that defines a mise `setup` task; reports the ones that fail |
 | `setup:ai-rulez` | `ai-rulez generate --gitignore`: the root, then `--recursive` inside each repository |

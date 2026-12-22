@@ -1,14 +1,18 @@
 # Every repository this workspace manages, one per line: <directory> <remote>.
 # The directory is relative to the polyrepo root. The mise tasks in mise-tasks/ read this file.
 ai-rulez git@github.com:Goldziher/ai-rulez.git
+apartment-search git@github.com:Goldziher/apartment-search.git
 basemind git@github.com:Goldziher/basemind.git
+devscout git@github.com:Goldziher/devscout.git
 fabricator git@github.com:Goldziher/fabricator.git
 gh-actions-updater git@github.com:Goldziher/gh-actions-updater.git
 gitfluff git@github.com:Goldziher/gitfluff.git
 go-utils git@github.com:Goldziher/go-utils.git
 homebrew-tap git@github.com:Goldziher/homebrew-tap.git
 interface-forge git@github.com:Goldziher/interface-forge.git
+magius git@github.com:Goldziher/magius.git
 monomyth git@github.com:Goldziher/monomyth.git
+obsidian-vault git@github.com:Goldziher/obsidian-vault.git
 ocr-training git@github.com:Goldziher/ocr-training.git
 profile git@github.com:Goldziher/Goldziher.git
 prompt-template git@github.com:Goldziher/prompt-template.git
@@ -17,6 +21,7 @@ scythe git@github.com:Goldziher/scythe.git
 spikard git@github.com:Goldziher/spikard.git
 starmetal git@github.com:Goldziher/starmetal.git
 synaptic-lab git@github.com:Goldziher/synaptic-lab.git
+taxes git@github.com:Goldziher/taxes.git
 tree-sitter-sql git@github.com:Goldziher/tree-sitter-sql.git
 voom git@github.com:Goldziher/voom.git
 wirx git@github.com:Goldziher/wirx.git

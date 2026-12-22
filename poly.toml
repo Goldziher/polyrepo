@@ -1,16 +1,19 @@
-
 [discovery]
 exclude = [
   ".worktrees/**",
   "ai-rulez/**",
+  "apartment-search/**",
   "basemind/**",
+  "devscout/**",
   "fabricator/**",
   "gh-actions-updater/**",
   "gitfluff/**",
   "go-utils/**",
   "homebrew-tap/**",
   "interface-forge/**",
+  "magius/**",
   "monomyth/**",
+  "obsidian-vault/**",
   "ocr-training/**",
   "profile/**",
   "prompt-template/**",
@@ -19,6 +22,8 @@ exclude = [
   "spikard/**",
   "starmetal/**",
   "synaptic-lab/**",
+  "taxes/**",
+  "tree-sitter-sql/**",
   "voom/**",
   "wirx/**",
   ".basemind/**",
@@ -30,7 +35,6 @@ exclude = [
 
 [lint.markdown.rumdl]
 disable = ["MD025", "MD012", "MD013", "MD024", "MD033", "MD036", "MD041", "MD046", "MD051", "MD076"]
-
 
 [lint.uncomment]
 enabled = true
