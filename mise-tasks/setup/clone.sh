@@ -19,12 +19,22 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT TERM
 
-# True when $1 is the top level of its own repository and HEAD resolves to a commit.
 is_complete_clone() {
-  local toplevel
+  local toplevel head_ref refs tracking_remote
   toplevel=$(git -C "$1" rev-parse --show-toplevel 2>/dev/null) || return 1
   [ "$(cd "$toplevel" && pwd -P)" = "$(cd "$1" && pwd -P)" ] || return 1
-  git -C "$1" rev-parse --verify --quiet HEAD >/dev/null
+  if git -C "$1" rev-parse --verify --quiet HEAD >/dev/null; then
+    return 0
+  fi
+
+  # Git configures tracking for the unborn default branch after an empty clone. An interrupted
+  # clone may have an origin but will lack that tracking configuration or have fetched refs. ~keep
+  head_ref=$(git -C "$1" symbolic-ref --quiet HEAD) || return 1
+  refs=$(git -C "$1" for-each-ref --count=1) || return 1
+  [ -z "$refs" ] || return 1
+  tracking_remote=$(git -C "$1" config --local --get "branch.${head_ref#refs/heads/}.remote") || return 1
+  [ "$(git -C "$1" config --local --get "remote.$tracking_remote.url")" = "$2" ] &&
+    [ "$(git -C "$1" config --local --get "branch.${head_ref#refs/heads/}.merge")" = "$head_ref" ]
 }
 
 # A dropped connection aborts a clone midway, so each one is retried from scratch. ~keep
@@ -34,7 +44,7 @@ status=0
 while read -r dir remote <&3; do
   target="$POLYREPO_ROOT/$dir"
   if [ -d "$target" ]; then
-    if is_complete_clone "$target"; then
+    if is_complete_clone "$target" "$remote"; then
       printf '%-28s already cloned\n' "$dir"
       continue
     fi

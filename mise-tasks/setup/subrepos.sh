@@ -10,7 +10,12 @@ while read -r dir _ <&3; do
   [ -d "$repo" ] || continue
   # Subrepositories inherit this root's tasks, setup included, so only a setup task defined inside
   # the subrepository counts; running the inherited one would recurse. ~keep
-  defined_in=$(mise -C "$repo" tasks info setup --json 2>/dev/null | jq -r '.source // empty' || true)
+  if ! defined_in=$(mise -C "$repo" tasks ls --hidden --json |
+    jq -r 'first(.[] | select(.name == "setup") | .source) // empty'); then
+    printf '%s: could not list mise tasks\n' "$dir" >&2
+    failed+=("$dir")
+    continue
+  fi
   if [[ "$defined_in" == "$repo"/* ]]; then
     echo "Running setup in $dir..."
     (cd "$repo" && mise run setup) || failed+=("$dir")
