@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # MISE description="Test workspace setup with local Git and mise fixtures"
-# MISE tools={python = "3.15.2", jq = "1.8.2"}
+# MISE tools={python = "3.15.3", jq = "1.8.2"}
 import os
 import pathlib
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -40,6 +41,23 @@ class SetupTests(unittest.TestCase):
             text=True,
             timeout=30,
         )
+
+    def test_hook_preferences_upgrade_the_legacy_default(self) -> None:
+        (self.workspace / ".gitignore").write_text("poly.local.toml\n")
+        preferences = self.workspace / "poly.local.toml"
+        latest = '[hook_preferences]\nchannels = ["npm", "system"]\n'
+        legacy = '[hook_preferences]\nchannels = ["system"]\n'
+        custom = '[hook_preferences]\nchannels = ["system", "npm"]\n'
+        for current, expected in (("", latest), (legacy, latest), (custom, custom)):
+            with self.subTest(current=current):
+                preferences.write_text(current)
+                subprocess.run(
+                    [sys.executable, str(TASKS / ".lib" / "hook_preferences.py"), str(self.workspace)],
+                    capture_output=True,
+                    check=True,
+                    timeout=30,
+                )
+                self.assertEqual(preferences.read_text(), expected)
 
     def test_completed_empty_clones_survive_offline_rerun(self) -> None:
         for remote_name in ("origin", "upstream"):

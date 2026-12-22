@@ -80,8 +80,8 @@ Prerequisites:
   inherits it, and the root `mise.lock` is gitignored: every subrepository install rewrites a parent lockfile to its
   own platforms.
 - SSH access to `github.com/Goldziher`; the private repositories need it.
-- `ai-rulez` on `PATH` for the git hooks: `npm install -g ai-rulez@latest` (Node 22 or later). The tasks themselves
-  always run ai-rulez at npm latest through `npx -y ai-rulez@latest`.
+- Node 22 or newer on the Git hooks’ `PATH` lets them run `npx -y ai-rulez@latest`. The workspace generation tasks
+  use the same release channel.
 
 ```sh
 git clone git@github.com:Goldziher/polyrepo.git goldziher
@@ -97,7 +97,7 @@ non-zero and names the failed steps at the end; each step reports the repositori
 1. `setup:clone` clones missing subrepositories from `repos.txt`.
 2. `setup:hooks` installs Poly git hooks in the root and in every repository whose `poly.toml` declares `[hooks]`.
    Poly reads `[hook_preferences]` only from the repository it installs into, so for each repository with external
-   hook sources the task records `channels = ["system"]` in that repository's gitignored `poly.local.toml` first. It
+   hook sources the task records `channels = ["npm", "system"]` in that repository's gitignored `poly.local.toml` first. It
    refuses to write one that the repository does not gitignore.
 3. `setup:subrepos` runs `mise run setup` in each repository that defines its own `setup` task.
 4. `setup:ai-rulez` runs `npx -y ai-rulez@latest generate --no-local --gitignore` in the root, then

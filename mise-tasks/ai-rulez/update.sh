@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Move every repository's version-range pins to the newest allowed release, then regenerate"
-#MISE tools={node = "26.13.0"}
+#MISE tools={node = "26.15.1"}
 set -euo pipefail
 source "$MISE_CONFIG_ROOT/mise-tasks/.lib/polyrepo.sh"
 

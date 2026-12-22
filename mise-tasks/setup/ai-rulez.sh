@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Generate AI assistant configuration in the root and recursively in every sub-repository"
-#MISE tools={node = "26.13.0"}
+#MISE tools={node = "26.15.1"}
 set -euo pipefail
 source "$MISE_CONFIG_ROOT/mise-tasks/.lib/polyrepo.sh"
 

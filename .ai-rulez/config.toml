@@ -1,4 +1,3 @@
-
 version = "5.0"
 name = 'goldziher'
 description = 'Polyrepo root for the Goldziher GitHub namespace: repository registry, setup tasks and workspace conventions'

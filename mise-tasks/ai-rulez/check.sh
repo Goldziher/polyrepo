@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Check generated AI configuration is current and that every output is either tracked or gitignored"
-#MISE tools={node = "26.13.0", python = "3.15.2"}
+#MISE tools={node = "26.15.1", python = "3.15.3"}
 set -euo pipefail
 source "$MISE_CONFIG_ROOT/mise-tasks/.lib/polyrepo.sh"
 
