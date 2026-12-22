@@ -5,6 +5,7 @@
 set -euo pipefail
 source "$MISE_CONFIG_ROOT/mise-tasks/.lib/polyrepo.sh"
 
+root_poly=$(command -v poly)
 status=0
 while read -r dir _ <&3; do
   repo="$POLYREPO_ROOT/$dir"
@@ -15,10 +16,12 @@ while read -r dir _ <&3; do
     ! python3 "$MISE_CONFIG_ROOT/mise-tasks/.lib/hook_preferences.py" "$repo"; then
     printf '%-28s hooks install FAILED (hook preferences)\n' "$dir" >&2
     status=1
-  # Each repository's hooks are installed by the poly it pins, not the root's: lockfile names and
-  # hook-source handling differ between poly versions. `mise -C` falls back to the root's poly when
-  # the repository pins none. ~keep
-  elif mise -C "$repo" x -- poly hooks install >/dev/null; then
+  # Poly versions use different hook locks. Nested mise exec drops the root task's tool from PATH
+  # when the subrepository has no Poly pin, so keep its absolute path for that case. ~keep
+  elif mise -C "$repo" x -- sh -c '
+    repo_poly=$(mise which poly 2>/dev/null) || repo_poly=$1
+    exec "$repo_poly" hooks install
+  ' sh "$root_poly" >/dev/null; then
     printf '%-28s hooks installed\n' "$dir"
   else
     printf '%-28s hooks install FAILED\n' "$dir" >&2

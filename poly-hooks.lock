@@ -1,0 +1,7 @@
+version = 1
+
+[[sources]]
+id = "ai-rulez"
+source = "https://github.com/Goldziher/ai-rulez.git"
+revision = "3db1a0ce0b3292c1035c9a1018cf55e809c4a38c"
+path = "cache://hook-sources/a028197e1e7ffd465c27caaca41da62d/3db1a0ce0b3292c1035c9a1018cf55e809c4a38c"
