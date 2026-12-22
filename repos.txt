@@ -20,7 +20,6 @@ scoop-bucket git@github.com:Goldziher/scoop-bucket.git
 scythe git@github.com:Goldziher/scythe.git
 spikard git@github.com:Goldziher/spikard.git
 starmetal git@github.com:Goldziher/starmetal.git
-synaptic-lab git@github.com:Goldziher/synaptic-lab.git
 taxes git@github.com:Goldziher/taxes.git
 tree-sitter-sql git@github.com:Goldziher/tree-sitter-sql.git
 voom git@github.com:Goldziher/voom.git

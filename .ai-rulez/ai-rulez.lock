@@ -4,7 +4,7 @@
 version = 1
 ai_rulez_version = '5.19.0'
 scope = 'all'
-tree = 'sha256:20784c62e4077634c212db7f8dd948e59b91f26877eac32a388a09ddc7b41597'
+tree = 'sha256:6d24699f29a25ccf29a5fafd53ec0fad816f4367e644ac56039fd7c5c22db1ff'
 
 [[include]]
 name = 'xberg-core'
@@ -146,7 +146,7 @@ digest = 'sha256:517c67f45363ed00d4a5ff0b04b8271cb48e0771d2c11b374dec0fad11f403e
 kind = 'context'
 id = 'area-map'
 path = 'context/area-map.md'
-digest = 'sha256:a60df7390755699cb0d629796d77a9fa5289d3f5e5092c398fad3f8d451532a1'
+digest = 'sha256:cc55de72078c18b997e4e66d8c035ed1a8d8ac5473658d3972fc186d90416471'
 
 [[item]]
 kind = 'rule'

@@ -21,7 +21,6 @@ exclude = [
   "scythe/**",
   "spikard/**",
   "starmetal/**",
-  "synaptic-lab/**",
   "taxes/**",
   "tree-sitter-sql/**",
   "voom/**",
